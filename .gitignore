@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.npm-cache/
+.tmp/
+.research/
+test-results/
+playwright-report/
+tsconfig.tsbuildinfo
+public/sw.js
+*.log
