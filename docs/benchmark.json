@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-26T09:31:07.001Z",
+  "node": "v24.14.0",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "memoryGiB": 15.69,
+  "engine": "PGlite in-memory PostgreSQL, single process",
+  "fixture": {
+    "companies": 2,
+    "distinctPartyNames": 10000,
+    "items": 50000,
+    "invoices": 100000,
+    "journalLines": 1000000
+  },
+  "checks": {
+    "lines": 1000000,
+    "debits": "500000000",
+    "credits": "500000000"
+  },
+  "timings": {
+    "fixtureBuildSeconds": 36.19,
+    "registerMedianMs": 142.12,
+    "registerP95Ms": 153.1,
+    "millionLineAggregateMs": 112.96,
+    "thousandInvoiceReportMs": 0.63,
+    "thousandthInvoicePostingMs": 0.68
+  },
+  "scope": "SQL fixture and the actual permissioned register query. The independent 1,000-invoice test exercises the domain projection. Fixtures bypass normal document posting, and this run makes no multi-user or million-line application latency claim."
+}

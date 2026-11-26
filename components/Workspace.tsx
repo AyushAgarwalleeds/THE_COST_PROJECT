@@ -14,6 +14,7 @@ import type { Summary } from "../src/storage/local";
 import { unseal, type Archive } from "../src/storage/backup";
 import Brand from "./Brand";
 import Stock from "./Stock";
+import Legacy from "./Legacy";
 import Register from "./Register";
 import Banking from "./Banking";
 import Audit from "./Audit";
@@ -441,7 +442,13 @@ export default function Workspace() {
                     </button>
                   )}
                 </header>
-                <Register key={view} book={book} kind={view==="Sales"?"sale":"purchase"} search={search} table={table}/>
+                <Register
+                  key={view}
+                  book={book}
+                  kind={view === "Sales" ? "sale" : "purchase"}
+                  search={search}
+                  table={table}
+                />
               </section>
             )}
             {view === "Journals" && (
@@ -639,6 +646,15 @@ export default function Workspace() {
                   />
                 )}
                 <hr />
+                {canPost && (
+                  <Legacy
+                    book={book}
+                    commit={async (cs) =>
+                      setBook(await store.dispatchBatch(book.company.id, cs))
+                    }
+                  />
+                )}
+                <hr />
                 {owner && <Audit book={book} />}
                 <hr />
                 {owner && <Backup id={book.company.id} />}
@@ -805,10 +821,14 @@ function Trend({ book }: { book: Book }) {
       expense: r.expenses,
     };
   });
-  const max = Math.max(
-    1,
-    ...rows.flatMap((r) => [Math.abs(r.revenue), Math.abs(r.expense)]),
-  );
+  const values = rows.flatMap((r) => [r.revenue, r.expense]);
+  const low = Math.min(0, ...values),
+    high = Math.max(0, ...values);
+  const span = Math.max(1, high - low);
+  const bar = (value: number) => ({
+    height: (Math.abs(value) / span) * 94 + "%",
+    bottom: ((Math.min(value, 0) - low) / span) * 94 + "%",
+  });
   return (
     <section className="panel trend">
       <header>
@@ -840,8 +860,8 @@ function Trend({ book }: { book: Book }) {
                 " expenses"
               }
             >
-              <i style={{ height: (Math.abs(r.revenue) / max) * 94 + "%" }} />
-              <i style={{ height: (Math.abs(r.expense) / max) * 94 + "%" }} />
+              <i style={bar(r.revenue)} />
+              <i style={bar(r.expense)} />
             </div>
             <small>{r.label}</small>
           </div>

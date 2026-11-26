@@ -12,6 +12,7 @@ const shell = [
   "/icon.svg",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
+  "/workspace-preview.webp",
   ...assets,
 ];
 const source = await readFile("scripts/worker.js", "utf8");

@@ -235,13 +235,32 @@ export async function service(db: Db, user: string, op: string, raw: unknown) {
         : "read",
   );
   if (op === "register") {
-    ensure(data.kind === "sale" || data.kind === "purchase", "Invalid register.");
-    ensure(typeof data.search === "string" && data.search.length <= 250, "Search is too long.");
-    ensure(Number.isSafeInteger(data.offset) && Number(data.offset) >= 0 && Number.isSafeInteger(data.revision) && Number(data.revision) >= 0, "Invalid page.");
-    const result=await db.query<{id:string}>(
+    ensure(
+      data.kind === "sale" || data.kind === "purchase",
+      "Invalid register.",
+    );
+    ensure(
+      typeof data.search === "string" && data.search.length <= 250,
+      "Search is too long.",
+    );
+    ensure(
+      Number.isSafeInteger(data.offset) &&
+        Number(data.offset) >= 0 &&
+        Number.isSafeInteger(data.revision) &&
+        Number(data.revision) >= 0,
+      "Invalid page.",
+    );
+    const result = await db.query<{ id: string }>(
       "SELECT i.id FROM events e JOIN invoices i ON i.company_id=e.company_id AND i.id=e.operation_id WHERE e.company_id=$1 AND e.revision<=$2 AND i.number LIKE $3 AND position(lower($4) in lower(i.party || ' ' || i.number))>0 ORDER BY e.revision DESC LIMIT 41 OFFSET $5",
-      [company,data.revision,data.kind==="sale"?"INV-%":"PUR-%",data.search,data.offset]);
-    return result.rows.map(r=>r.id);
+      [
+        company,
+        data.revision,
+        data.kind === "sale" ? "INV-%" : "PUR-%",
+        data.search,
+        data.offset,
+      ],
+    );
+    return result.rows.map((r) => r.id);
   }
   if (op === "book") return bookFor(company);
   if (op === "audit")
@@ -273,6 +292,7 @@ export async function service(db: Db, user: string, op: string, raw: unknown) {
     for (const c of data.commands) {
       ensure(
         c?.type === "statement" ||
+          (c?.type === "invoice" && c.kind === "sale") ||
           (c?.type === "journal" && c.kind === "opening"),
         "Unsupported import row.",
       );

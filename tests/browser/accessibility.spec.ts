@@ -28,6 +28,9 @@ test("Public cover, setup, dashboard, invoice form and mobile navigation meet au
   await expect(page.getByRole("dialog")).toBeVisible();
   await check();
   await page.keyboard.press("Escape");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Use dark theme" }).click();
+  await check();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Toggle navigation" }).click();
   await check();

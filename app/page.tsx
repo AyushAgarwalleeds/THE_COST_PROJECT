@@ -120,6 +120,19 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <section className="home-section">
+        <h2>Inside the workspace</h2>
+        <a href="/workspace?demo=1">
+          <img
+            className="workspace-image"
+            src="/workspace-preview.webp"
+            width="1440"
+            height="980"
+            loading="lazy"
+            alt="Open the sample company shown here, with its income, expenses and recent invoices"
+          />
+        </a>
+      </section>
       <section className="home-section" id="editions">
         <div className="eyebrow">EDITIONS</div>
         <h2>Your books, where you need them.</h2>

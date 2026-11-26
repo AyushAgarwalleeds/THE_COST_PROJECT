@@ -328,6 +328,48 @@ test("Two company owners and an expiring reviewer use the HTTP boundary and a Po
       );
     },
   );
+  await t.test(
+    "Runtime role can post and browse with immutable journal and event privileges",
+    async () => {
+      await db.exec("CREATE ROLE cost_app");
+      await db.exec(
+        await readFile(
+          new URL("../database/runtime-grants.sql", import.meta.url),
+          "utf8",
+        ),
+      );
+      await db.exec("SET ROLE cost_app");
+      try {
+        await createSale("runtime-role");
+        const ids = await ok(
+          "register",
+          {
+            id: seller.id,
+            kind: "sale",
+            offset: 0,
+            revision: 100,
+            search: "INV-",
+          },
+          a,
+        );
+        assert.ok(ids.includes("runtime-role"));
+        await assert.rejects(
+          transaction((tx) =>
+            tx.query("UPDATE events SET payload=payload WHERE false"),
+          ),
+          /permission denied/,
+        );
+        await assert.rejects(
+          transaction((tx) =>
+            tx.query("DELETE FROM journal_lines WHERE false"),
+          ),
+          /permission denied/,
+        );
+      } finally {
+        await db.exec("RESET ROLE");
+      }
+    },
+  );
   await ok("logout", {}, a);
   assert.equal((await call("books", undefined, a)).status, 401);
 });

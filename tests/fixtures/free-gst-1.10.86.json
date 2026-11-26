@@ -1,0 +1,106 @@
+{
+  "profile": {
+    "businessName": "Synthetic Studio",
+    "country": "India",
+    "state": "Maharashtra",
+    "gstin": ""
+  },
+  "bills": [
+    {
+      "id": "SYN-001",
+      "invoiceNumber": "SYN-001",
+      "invoiceDate": "2026-04-01",
+      "clientName": "Synthetic customer",
+      "invoiceType": "tax-invoice",
+      "currency": "INR",
+      "status": "unpaid",
+      "paidAmount": 0,
+      "payments": [],
+      "totalAmount": 3540,
+      "totalTaxAmount": 540,
+      "data": {
+        "profile": {
+          "businessName": "Synthetic Studio",
+          "country": "India",
+          "state": "Maharashtra",
+          "gstin": ""
+        },
+        "client": {
+          "name": "Synthetic customer",
+          "country": "India",
+          "state": "Delhi",
+          "gstin": ""
+        },
+        "details": {
+          "invoiceNumber": "SYN-001",
+          "invoiceDate": "2026-04-01",
+          "dueDate": "2026-04-30",
+          "placeOfSupply": "Delhi"
+        },
+        "items": [
+          {
+            "name": "Design service",
+            "hsn": "998313",
+            "quantity": 2,
+            "rate": 1500,
+            "taxPercent": 18,
+            "discount": 0,
+            "unit": "Nos"
+          }
+        ],
+        "totals": {
+          "subtotal": 3000,
+          "totalDiscount": 0,
+          "taxableAmount": 3000,
+          "cgst": 0,
+          "sgst": 0,
+          "utgst": 0,
+          "igst": 540,
+          "cess": 0,
+          "tcsAmount": 0,
+          "tdsAmount": 0,
+          "roundOff": 0,
+          "invoiceDiscountAmount": 0,
+          "invoiceDiscountType": "fixed",
+          "invoiceDiscountValue": 0,
+          "billDiscountBeforeGst": 0,
+          "total": 3540,
+          "netReceivable": 3540,
+          "totalTaxAmount": 540,
+          "isInterstate": true,
+          "isIntraUT": false,
+          "isUnionTerritory": false,
+          "taxInclusive": false,
+          "lutZeroRated": false,
+          "warnings": [],
+          "needsProfileFix": false,
+          "lines": [
+            {
+              "qty": 2,
+              "rate": 1500,
+              "disc": 0,
+              "taxPct": 18,
+              "cessPct": 0,
+              "gross": 3000,
+              "afterDisc": 3000,
+              "taxable": 3000,
+              "tax": 540,
+              "cess": 0
+            }
+          ]
+        },
+        "invoiceType": "tax-invoice",
+        "invoiceOptions": {},
+        "taxInclusive": false
+      }
+    }
+  ],
+  "clients": [
+    {
+      "name": "Synthetic customer",
+      "country": "India",
+      "state": "Delhi",
+      "gstin": ""
+    }
+  ]
+}

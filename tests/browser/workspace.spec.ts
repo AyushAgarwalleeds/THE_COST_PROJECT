@@ -99,6 +99,8 @@ test("Real sample and responsive pages produce reference screenshots without pag
   page,
 }) => {
   await mkdir(images, { recursive: true });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.setFixedTime(new Date("2026-11-26T10:00:00Z"));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.screenshot({ path: images + "/homepage.png" });
@@ -120,6 +122,15 @@ test("Real sample and responsive pages produce reference screenshots without pag
       ),
     ).toBe(true);
     await page.screenshot({ path: images + "/workspace-" + label + ".png" });
+    if (
+      process.platform === "win32" &&
+      (label === "wide" || label === "mobile")
+    ) {
+      await expect(page).toHaveScreenshot("overview-" + label + ".png", {
+        maxDiffPixelRatio: 0.01,
+        animations: "disabled",
+      });
+    }
   }
   await page.getByRole("button", { name: "Use dark theme" }).click();
   await page.setViewportSize({ width: 1440, height: 980 });

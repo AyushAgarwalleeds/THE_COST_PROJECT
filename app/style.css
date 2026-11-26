@@ -371,6 +371,13 @@ footer {
   padding: 48px 0;
   border-top: 1px solid var(--line);
 }
+.workspace-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
 .home-section h2,
 .guide h1 {
   font-size: clamp(34px, 3.7vw, 58px);
@@ -703,6 +710,7 @@ footer {
   flex: 1;
 }
 .bars {
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -711,11 +719,14 @@ footer {
   flex: 1;
 }
 .bars i {
+  position: absolute;
+  left: 22%;
   width: 26%;
   background: #77976b;
   border-radius: 3px 3px 0 0;
 }
 .bars i + i {
+  left: 52%;
   background: #bfb0cd;
 }
 .month small {
@@ -738,6 +749,16 @@ footer {
 }
 .legend details {
   margin-left: auto;
+}
+.dark .legend span:first-child {
+  color: #bed99d;
+}
+.dark .legend span:nth-child(2) {
+  color: #decaed;
+}
+.dark .desk button:hover,
+.dark .desk a:hover {
+  color: #d9eba9;
 }
 .panel + .panel,
 .tiles + .panel {

@@ -1,0 +1,31 @@
+# Upstream feature parity
+
+Source baseline is Free GST Billing Software v1.10.86, commit `a550d9ee6c4c9618833e091d08d048066bafb30c`, dated 21 November 2026. [Pinned tree](https://github.com/IamRamgarhia/Free-GST-Billing-Software/tree/a550d9ee6c4c9618833e091d08d048066bafb30c) · [Detailed disposition of the 636 published help topics and source inventory](docs/upstream-index.md)
+
+| Original capability | COST disposition and reason |
+| --- | --- |
+| Desktop download, local HTTP/JSON file server, installers, launcher/updater | Replaced by Next.js, transactional storage, PWA and versioned service worker. Native launcher control and PIN-paired LAN server are incompatible with this architecture. |
+| Multiple business profiles, settings, independent books | Separate device companies and connected memberships. Multiple GST registrations per legal entity, custom preferences and hidden profiles deferred. |
+| Domestic invoice totals and inclusive/exclusive GST | Replaced by integer line arithmetic, auditable rate inputs and double entry. Standard GSTIN checksum and period-date helpers adapted from upstream. Special supplies and country-specific tax profiles deferred for validation. |
+| Invoices, purchases and document actions | Sales, purchase bills, full unpaid credit/debit notes, fixed line discounts, HSN/SAC, supplier references, print and complete reversal. Quotes, pro forma, order conversion, challans, recurring schedules and partial statutory returns deferred for lifecycle and tax work. |
+| Client and supplier management | Names and registration details on documents, party autocomplete and payment allocations. Address books, credit limits, price levels, client-specific terms and statement PDFs deferred for dedicated masters. |
+| Purchase processing | Purchase invoice to payable, inventory/expenses, eligible credit and payment. Procurement orders, goods receipts, multi-stage matching and landed cost deferred for stock/procurement integration. |
+| Receipts, expenses and cash book | Double-entry journals, bank/cash receipts, supplier payments and advances, general ledger and opening entries. Post-dated instruments, reminders and deposit tracking deferred. |
+| Statement matching | Mapped bank CSV, exact single match, audit history and unmatch. Fuzzy matching, splits, XLSX and bank feeds deferred until verified against representative statements. |
+| Products, categories, barcodes, price levels, batches, serials, reorder suggestions | SKU and unit master with valued receipt/issue ledger. Warehouses, barcode scanning/labels, expiry, serial/IMEI, second units, combo pricing and physical count flows deferred. |
+| Manufacturing and industry-specific calculators | Immutable single-level recipe, material issue, assembly output and weighted-average cost. Job cards, work centres, glass/sheet estimating, by-products and scheduling deferred for operational validation. |
+| Taxes and filing tools | Basic domestic tax snapshots and traceable ledger accounts. GSTR-1/3B exports, GSTR-2B, detailed HSN, ITC reversals, e-invoicing, e-way bills, TDS/TCS and income-tax calculations require authoritative schema/rule fixtures and professional review. |
+| Foreign currency, international tax, multi-language printing | Deferred until exchange-rate journals, period revaluation, localisation and print-layout tests exist. |
+| Appearance, print designer and output | Original light/dark application and printable document. Watermarks, signature images, stamps, template designer, configurable paper sizes, thermal and multi-copy output deferred. |
+| Charts, custom dashboard, report layouts | Actual ledger metrics, monthly comparison, source journals, trial balance, P&L, balance sheet, outstanding and inventory valuation. Configurable widgets, cost centre performance and report builder deferred for query and permission design. |
+| Import/export, migration and sharing | Adapted CSV parser, mapped bank/initial journal CSV, trial balance CSV, JSON ledger export, encrypted backup, browser PDF and consent-based intercompany sharing. Pinned v1.10.86 unpaid domestic service bills also import after exact source-tax reconciliation. Tally/Vyapar/Excel, marketplace orders, other upstream record types and combined PDF exports require conversion fixtures and reconciliation. |
+| Device backup, daily copies, trash, Google Drive | Authenticated encrypted backups with restore preview and collision checks. Deletion of posted books/transactions through a trash workflow is incompatible with the posting model. Background off-site copies and Drive integration deferred. |
+| Shortcuts, UI/custom menu, documentation, search and diagnostics | Alt+N, local invoice drafts, register search, guide, explicit errors. Custom shortcut map, global search, user-configurable menus, offline problem reporting and dedicated support tools deferred. |
+| App PIN, phone pairing, update/privacy settings | Connected verified-email sessions, role checks and scoped company grants. Device mode trusts the local profile. PIN locks, device pairing and network privacy controls require a separate design. |
+
+## Engineering findings
+
+The upstream tree contains a Vite React UI, a Node server, browser fallbacks, an extensive utility library, release installers, budget-specific persistence and numerous regression scripts. The source describes Windows launcher encoding failures and regressions in profile-safe restore. COST uses a non-overwriting restore, separate company keys, mandatory balanced journals and atomic writes. The source's support policy fixes latest releases. COST will need its own release and support policy. [Known errors](https://github.com/IamRamgarhia/Free-GST-Billing-Software/blob/a550d9ee6c4c9618833e091d08d048066bafb30c/docs/KNOWN_ERRORS.md) · [Release history](https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases) · [Issue tracker](https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues)
+
+Upstream calculations often use floating-point rupees and permissive coercion. The new posting engine rejects invalid inputs and records paise. Upstream's smoke, design and feature test suites are evidence for future compatibility work. COST has its own tests. Exhaustive equivalence testing against upstream releases and review of every issue discussion are pending.
+

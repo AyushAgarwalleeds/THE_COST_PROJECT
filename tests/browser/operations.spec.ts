@@ -15,7 +15,9 @@ test("Inventory purchases reach stock and trial balance through the UI", async (
   await expect(page.getByRole("cell", { name: "Steel coil" })).toBeVisible();
   await page.getByRole("button", { name: "Purchases", exact: true }).click();
   await page.getByRole("button", { name: "New purchase" }).click();
-  await page.getByRole("combobox", { name:"Supplier", exact: true }).fill("Metal House");
+  await page
+    .getByRole("combobox", { name: "Supplier", exact: true })
+    .fill("Metal House");
   await page.getByLabel("Supplier invoice number").fill("M-1");
   await page.getByLabel("Stock item").selectOption("COIL");
   await page.getByLabel("Description", { exact: true }).fill("Steel coil");
