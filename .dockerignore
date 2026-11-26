@@ -1,0 +1,14 @@
+.git
+.research
+.next
+node_modules
+.npm-cache
+.tmp
+.env
+.env.*
+docs/screenshots
+test-results
+playwright-report
+*.log
+*.costbk
+

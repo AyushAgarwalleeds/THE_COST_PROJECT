@@ -1,0 +1,33 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  db:
+    profiles: [connected]
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: cost
+      POSTGRES_PASSWORD: ${COST_MIGRATION_PASSWORD:-}
+    volumes:
+      - books:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d cost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  books:
+
